@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Admin OTP - SSAMS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="login-container">
+        <div class="login-box">
+
+            <h1>Verify OTP</h1>
+
+            <p>
+                A 6-digit OTP has been sent to your registered email.
+            </p>
+
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+
+            {% if message %}
+                <p class="success">{{ message }}</p>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('verify_otp') }}">
+
+                <label for="otp">Enter 6-Digit OTP</label>
+
+                <input
+                    type="text"
+                    id="otp"
+                    name="otp"
+                    placeholder="Enter your OTP"
+                    maxlength="6"
+                    pattern="[0-9]{6}"
+                    inputmode="numeric"
+                    required
+                >
+
+                <button type="submit">Verify OTP</button>
+
+            </form>
+
+            <div style="margin-top: 20px; text-align: center;">
+                <a href="{{ url_for('resend_otp') }}">
+                    Resend OTP
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

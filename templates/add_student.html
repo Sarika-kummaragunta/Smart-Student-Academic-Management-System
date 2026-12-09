@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Student</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="login-box">
+
+            <h1>Add New Student</h1>
+            <p>Create a student account</p>
+
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+
+            <form action="/admin/add-student" method="POST">
+
+                <label>Student ID</label>
+                <input type="text" name="student_id"
+                       placeholder="Enter student ID" required>
+
+                <label>Student Name</label>
+                <input type="text" name="name"
+                       placeholder="Enter student name" required>
+
+                <label>Department</label>
+                <input type="text" name="department"
+                       placeholder="Example: CSE" required>
+
+                <label>Year</label>
+                <input type="number" name="year"
+                       placeholder="Example: 2" min="1" max="5" required>
+
+                <label>Email</label>
+                <input type="email" name="email"
+                       placeholder="Enter student email" required>
+
+                <label>Password</label>
+                <input type="password" name="password"
+                       placeholder="Create student password"
+                       minlength="6" required>
+
+                <button type="submit">Add Student</button>
+
+            </form>
+
+            <p>
+                <a href="/admin/dashboard">Back to Dashboard</a>
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invite Admin - SSAMS</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-box">
+
+            <h1>Invite New Admin</h1>
+            <p>Enter the email address of the new administrator.</p>
+
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+
+            {% if message %}
+                <p class="success">{{ message }}</p>
+            {% endif %}
+
+            <form method="POST">
+
+                <label>Admin Email</label>
+
+                <input type="email"
+                       name="email"
+                       placeholder="Enter admin email"
+                       required>
+
+                <button type="submit">
+                    Send Invitation
+                </button>
+
+            </form>
+
+            <p>
+                <a href="{{ url_for('dashboard') }}">
+                    Back to Dashboard
+                </a>
+            </p>
+
+        </div>
+    </div>
+
+</body>
+</html>

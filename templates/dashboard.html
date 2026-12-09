@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>Admin Dashboard</h1>
+                <p>Smart Student Academic Management System</p>
+            </div>
+
+            <a href="/admin/logout" class="logout-button">
+                Logout
+            </a>
+        </header>
+
+        <section class="welcome-section">
+            <h2>Welcome, Admin!</h2>
+            <p>Manage student academic information from one place.</p>
+        </section>
+
+        <section class="stats-container">
+
+            <div class="stat-card">
+                <h3>Total Students</h3>
+                <h2>{{ total_students }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Departments</h3>
+                <h2>{{ total_departments }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Academic System</h3>
+                <h2>Active</h2>
+            </div>
+
+        </section>
+
+        <section class="students-section">
+
+           <div class="students-heading">
+    <h2>Registered Students</h2>
+
+    <a href="/admin/add-student" class="add-button">
+        + Add Student
+    </a>
+    <a href="{{ url_for('invite_admin') }}" class="btn">
+    Invite New Admin
+</a>
+<a href="{{ url_for('add_marks') }}" class="btn">
+    Add Marks
+</a>
+<a href="{{ url_for('update_attendance') }}" class="btn">
+    Update Attendance
+</a>
+</div>
+
+            {% if students %}
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Name</th>
+                            <th>Department</th>
+                            <th>Year</th>
+                            <th>Email</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for student in students %}
+                        <tr>
+                            <td>{{ student[0] }}</td>
+                            <td>{{ student[1] }}</td>
+                            <td>{{ student[2] }}</td>
+                            <td>{{ student[3] }}</td>
+                            <td>{{ student[4] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+                <p class="empty-message">
+                    No students registered yet.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+    </div>
+
+</body>
+</html>

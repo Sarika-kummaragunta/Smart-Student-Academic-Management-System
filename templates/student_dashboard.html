@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - SSAMS</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="login-box">
+
+            <h1>Student Dashboard</h1>
+
+            <p>Welcome, {{ student[1] }}!</p>
+
+            <h3>My Profile</h3>
+
+            <p><strong>Student ID:</strong> {{ student[0] }}</p>
+
+            <p><strong>Name:</strong> {{ student[1] }}</p>
+
+            <p><strong>Department:</strong> {{ student[2] }}</p>
+
+            <p><strong>Year:</strong> {{ student[3] }}</p>
+
+            <p><strong>Email:</strong> {{ student[4] }}</p>
+
+            <hr>
+
+            <h3>My Marks</h3>
+
+            {% if marks %}
+                {% for mark in marks %}
+                    <p>{{ mark[0] }} : {{ mark[1] }}</p>
+                {% endfor %}
+            {% else %}
+                <p>No marks available yet.</p>
+            {% endif %}
+
+            <hr>
+
+            <h3>My Attendance</h3>
+
+            {% if attendance %}
+                <p>Total Classes: {{ attendance[0] }}</p>
+                <p>Present Classes: {{ attendance[1] }}</p>
+
+                {% if attendance[0] > 0 %}
+                    <p>
+                        Attendance Percentage:
+                        {{ "%.2f"|format(attendance[1] / attendance[0] * 100) }}%
+                    </p>
+                {% else %}
+                    <p>Attendance not recorded yet.</p>
+                {% endif %}
+            {% else %}
+                <p>Attendance not available yet.</p>
+            {% endif %}
+
+            <a href="{{ url_for('student_logout') }}">
+                <button type="button">Logout</button>
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

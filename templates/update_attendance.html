@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Attendance - SSAMS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-box">
+
+            <h1>Update Attendance</h1>
+            <p>Enter student attendance details.</p>
+
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+
+            {% if message %}
+                <p class="success">{{ message }}</p>
+            {% endif %}
+
+            <form method="POST">
+
+                <label>Select Student</label>
+                <select name="student_id" required>
+                    <option value="">Select Student</option>
+
+                    {% for student in students %}
+                        <option value="{{ student[0] }}">
+                            {{ student[0] }} - {{ student[1] }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+
+                <label>Total Classes</label>
+                <input
+                    type="number"
+                    name="total"
+                    min="0"
+                    placeholder="Enter total classes"
+                    required
+                >
+
+                <label>Classes Attended</label>
+                <input
+                    type="number"
+                    name="present"
+                    min="0"
+                    placeholder="Enter attended classes"
+                    required
+                >
+
+                <button type="submit">Save Attendance</button>
+
+            </form>
+
+            <p>
+                <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+            </p>
+
+        </div>
+    </div>
+
+</body>
+</html>

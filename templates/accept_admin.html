@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Admin Account - SSAMS</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-box">
+
+            <h1>Create Admin Account</h1>
+            <p>Set your password to activate your admin account.</p>
+
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+
+            {% if success %}
+                <p class="success">{{ success }}</p>
+
+                <a href="{{ url_for('admin') }}">
+                    Go to Admin Login
+                </a>
+            {% endif %}
+
+            {% if token %}
+
+                <form method="POST">
+
+                    <label>Create Password</label>
+
+                    <input type="password"
+                           name="password"
+                           placeholder="Enter password"
+                           minlength="8"
+                           required>
+
+                    <label>Confirm Password</label>
+
+                    <input type="password"
+                           name="confirm_password"
+                           placeholder="Confirm password"
+                           minlength="8"
+                           required>
+
+                    <button type="submit">
+                        Create Account
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+</body>
+</html>

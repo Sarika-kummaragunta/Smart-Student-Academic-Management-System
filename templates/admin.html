@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Login</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="login-box">
+
+            <h1>Admin Login</h1>
+
+            <p>Smart Student Academic Management System</p>
+
+            {% if error %}
+                <p style="color: red;">{{ error }}</p>
+            {% endif %}
+
+            {% if success %}
+                <p style="color: green;">{{ success }}</p>
+
+                <a href="/admin/logout">Logout</a>
+
+            {% else %}
+
+                <form action="/admin" method="POST">
+
+                    <label>Admin Email</label>
+                    <input type="email"
+                           name="email"
+                           placeholder="Enter admin email"
+                           required>
+
+                    <label>Password</label>
+                    <input type="password"
+                           name="password"
+                           placeholder="Enter password"
+                           required>
+
+                    <button type="submit">Login as Admin</button>
+
+                </form>
+
+            {% endif %}
+
+            <p>
+                <a href="/">Student Login</a>
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

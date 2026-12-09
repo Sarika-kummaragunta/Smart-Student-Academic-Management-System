@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment
+.venv/
+venv/
+
+# Secrets
+.env
+
+# Database
+smart_student.db
+*.db
+
+# Testing scripts
+test_email.py
+reset_admin.py
+
+# Logs
+*.log

@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login - SSAMS</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="login-box">
+
+            <h1>Welcome Back!</h1>
+
+            <p>Smart Student Academic Management System</p>
+
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('student_login') }}">
+
+                <label>Student Email</label>
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter your registered email"
+                    required
+                >
+
+                <label>Password</label>
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit">
+                    Student Login
+                </button>
+
+            </form>
+
+            <p>
+                Are you an administrator?
+                <a href="{{ url_for('admin') }}">Admin Login</a>
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
